@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Instalador Seguro — Acer Nitro Hyprland Waybar & Dynamic Wallpaper Engine
+# Instalador Seguro — Hyprland Dynamic Waybar & Wallpaper Color Engine
+# Compatível com desktops e notebooks (Intel, AMD e GPUs híbridas NVIDIA).
 # Cria backup automático (.bak.<timestamp>) antes de sobrescrever configurações.
 # ==============================================================================
 set -euo pipefail

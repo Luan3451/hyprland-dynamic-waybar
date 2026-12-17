@@ -1,63 +1,64 @@
-# Acer Nitro Hyprland Waybar & Dynamic Wallpaper Engine
+# Hyprland Dynamic Waybar & Wallpaper Color Engine
 
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=arch-linux&logoColor=white)
-![Hyprland](https://img.shields.io/badge/Hyprland_Lua-58E1FF?style=flat-square&logo=hyprland&logoColor=black)
+![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=flat-square&logo=hyprland&logoColor=black)
 ![Waybar](https://img.shields.io/badge/Waybar_v0.16+-292A37?style=flat-square)
+![GTK3](https://img.shields.io/badge/GTK3_CSS-4A86CF?style=flat-square)
 ![Python](https://img.shields.io/badge/Python_3_%2B_Pillow-3776AB?style=flat-square&logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-e63946?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-3b82f6?style=flat-square)
 
-Personalização completa e modular de **Waybar** (*Nitro HUD Capsule*) + **Motor Dinâmico de Wallpapers e Paleta de Cores** projetada para **Arch Linux + Hyprland** em notebooks híbridos **Acer Nitro 5** (`Intel + NVIDIA dGPU`) com suporte calibrado a múltiplos monitores.
-
----
-
-## Destaques da Arquitetura
-
-### 1. Waybar — *Nitro HUD Capsule* (5 Cápsulas Semânticas)
-Em vez de dezenas de pílulas soltas que espremem telas de notebook com escala fracionária (`1.5x`), os módulos são agrupados em **5 cápsulas limpas** usando `group/*` e `drawer` nativos:
-
-```text
-┌─────────────────────────────┐      ┌──────────────────────┐      ┌───────────────┬──────────────────────────────┬───────────┐
-│ [1][2][3] │ 󰚩 Janela Ativa  │      │  21:15 │ 󰓇 Spotify  │      │ 󰓅 53°C (Hover)│  65%  󰃠 80%   Rede  󰂱  󰁹 │ Tray │   │
-└─────────────────────────────┘      └──────────────────────┘      └───────────────┴──────────────────────────────┴───────────┘
-        group/nav (Esq)                 group/center-hud            group/nitro         group/control (Dir)        group/sys
-```
-
-* **`group/nav`:** Workspaces com gradiente dinâmico + título da janela ativa com ícones automáticos (`rewrite` para Brave, Firefox, Chrome, VS Code, Antigravity, Anki, Kitty e Alacritty).
-* **`group/center-hud`:** Relógio com calendário mensal interativo no hover + mini-player nativo **MPRIS/Spotify** (oculta-se automaticamente quando nenhum áudio está em reprodução).
-* **`group/nitro` (Telemetria Acer NitroSense com Gaveta `drawer`):**
-  * **Visão compacta:** Exibe o perfil de energia ativo + temperatura do pacote da CPU (`coretemp`). **1 clique** alterna instantaneamente entre *Eco* (`󰌪`) ▸ *Equilibrado* (`󰓅`) ▸ *Nitro Performance* (`󰈸 NITRO`) via `powerprofilesctl`.
-  * **Hover (gaveta deslizante):** Revela telemetria da **GPU dedicada NVIDIA** (`nitro-gpu.sh`), **CPU %** e **RAM %** sem poluir a barra em repouso.
-  * **Proteção de Bateria PCI-Runtime:** `nitro-gpu.sh` inspeciona `/sys/bus/pci/devices/0000:01:00.0/power/runtime_status` antes de invocar `nvidia-smi`. Se a dGPU estiver suspensa na bateria, exibe `󰢮 Idle` **sem acordar a placa dedicada**.
-* **`group/control`:** Volume (`PipeWire`/`PulseAudio`), brilho (`intel_backlight`), Wi-Fi, Bluetooth compacto com porcentagem de bateria do fone e bateria do notebook.
-* **`group/sys`:** Bandeja do sistema (`tray`) e menu rápido de energia via `Wofi`.
-
-### 2. Calibração Independente Dual-Monitor
-O `config.jsonc` separa a geometria por saída mantendo uma única base compartilhada (`modules-shared.jsonc`):
-* **Tela integrada (`eDP-1`, escala `1.5x` / `1280×720` lógicos):** Barra compacta de `36px` + tipografia ajustada em `window#waybar.eDP-1`.
-* **Monitor externo (`HDMI-A-1` e demais saídas, escala `1.0x` / `1920×1080`):** Barra de `42px` alinhada ao pixel com as margens das janelas (`gaps_out`) do Hyprland.
-
-### 3. Rotação de Wallpapers (10 min) + Adaptação Dinâmica de Cores
-O motor `local/bin/nitro-wallpaper-sync.py` (acionado automaticamente a cada **10 minutos** por um `systemd --user` timer ou manualmente via `Super + Shift + W`) lê todas as imagens de `~/Pictures` e extrai o matiz cromático dominante em espaço **HSV** (ponderado por saturação e brilho):
-* **Wallpapers azuis / gelo** adaptam toda a interface para tons safira/ciano-gelo (`#2aa2ed`, `#5198ed`, `#1c53ed`).
-* **Wallpapers vermelhos / escuros** adaptam a interface para tons carmesim Acer Nitro (`#ed1c29`, `#ea2f1c`).
-* **Sincronização simultânea e sem piscar a tela:**
-  1. `hyprpaper`: Aplica imagens Full HD/4K nativas diretamente nos dois monitores (e cria fundo 16:9 desfocado automático caso encontre alguma imagem vertical).
-  2. **Waybar** (`colors-dynamic.css`) + **Wofi** (`wofi-power.css`): Recarregados via `SIGUSR2`.
-  3. **Bordas das janelas no Hyprland** (`colors-dynamic.lua`): Gradiente ativo a `45°` + borda inativa harmonizada.
-  4. **Menus de Ícones Rofi** (`colors-dynamic.rasi`): App Launcher (`Super + A`), menu rápido de Wi-Fi (`Super + N`) e menu rápido de Bluetooth (`Super + B`).
+Setup modular e adaptativo de **Waybar em Cápsulas HUD** + **Motor Dinâmico de Wallpapers e Cores** para **Hyprland / Wayland**. A barra, as bordas das janelas abertas e todos os menus de ícones (**Rofi** e **Wofi**) extraem e acompanham automaticamente a cor dominante do seu papel de parede — funcionando em qualquer desktop ou notebook Linux (**Intel**, **AMD Ryzen** e **GPUs híbridas NVIDIA**).
 
 ---
 
-## Controles e Atalhos
+## Prévia Real — Adaptação Automática de Cores
+
+![Tema Azul Safira](assets/preview-sapphire-blue.jpg)
+
+| Wallpaper Vermelho ▸ Tema Carmesim (`#ed1c29`) | Wallpaper Gelo ▸ Tema Ciano Glacial (`#2aa2ed`) |
+| :---: | :---: |
+| ![Tema Carmesim](assets/preview-crimson-red.jpg) | ![Tema Ciano Gelo](assets/preview-glacial-ice.jpg) |
+
+> A mesma configuração de `style.css` se transforma automaticamente sem reiniciar a sessão: o workspace ativo, o friso superior do dock, a cápsula de telemetria, o sublinhado do relógio, o Bluetooth, o botão Power, as bordas das janelas do Hyprland e o App Launcher Rofi mudam juntos a cada troca de wallpaper.
+
+---
+
+## Principais Recursos
+
+### 1. Arquitetura em 5 Cápsulas Semânticas (`group` + `drawer`)
+Em vez de dezenas de pílulas soltas que poluem a barra ou espremem telas de notebook com escala fracionária (`1.25x` / `1.5x`), os módulos ficam organizados em **5 cápsulas limpas**:
+
+1. **Navegação (`group/nav` — Esquerda):** Workspaces com gradiente dinâmico + janela ativa com ícones automáticos (`Brave`, `Firefox`, `Chrome`, `VS Code`, `Antigravity`, `Anki`, `Kitty`, `Alacritty`).
+2. **HUD Central (`group/center-hud` — Centro):** Relógio com calendário mensal interativo no hover + mini-player nativo **MPRIS / Spotify** (oculta-se sozinho quando nenhum player está aberto).
+3. **Telemetria & Energia (`group/nitro` — Direita, com Gaveta `drawer`):**
+   * **Visão padrão:** Mostra o perfil de energia atual + temperatura da CPU (autodeteção automática para **Intel `coretemp`** e **AMD Ryzen `k10temp`/`zenpower`**). **1 clique** alterna entre *Eco* (`󰌪`) ▸ *Equilibrado* (`󰓅`) ▸ *Turbo/Performance* (`󰈸`) via `powerprofilesctl`.
+   * **Ao passar o mouse (`drawer`):** Desliza suavemente revelando **GPU (Temp / Uso %)**, **CPU %** e **RAM %**.
+   * **Compatibilidade Universal de GPU (Battery-Safe):** Detecta automaticamente GPUs dedicadas **NVIDIA** via barramento PCI (respeitando `power/runtime_status` para exibir `Idle` **sem acordar a placa na bateria**) e faz fallback nativo para **AMD Radeon / Intel** via `sysfs DRM`.
+4. **Conectividade & Controle (`group/control` — Direita):** Volume (`PipeWire`/`PulseAudio`), brilho da tela (autodeteção `intel_backlight` / `amdgpu_bl*`), Wi-Fi, Bluetooth compacto com bateria do fone e bateria do notebook.
+5. **Sistema (`group/sys` — Direita):** Bandeja do sistema (`tray`) + botão Power conectado ao menu `Wofi`.
+
+### 2. Menus Rápidos em Português (Rofi + Wofi Sincronizados)
+* **App Launcher (`Super + A`):** Grade de aplicativos com ícones e bordas sincronizadas com o wallpaper atual.
+* **Gerenciador Bluetooth (`Super + B` ou clique no ícone BT):** Lista limpa apenas com seus dispositivos salvos e porcentagem de bateria (sem poluição de endereços MAC anônimos), busca rápida de 5s que desliga o scan ao terminar e integração com `blueman-manager` no clique direito.
+* **Gerenciador Wi-Fi (`Super + N` ou clique no ícone Wi-Fi):** Lista redes 2.4 / 5 GHz, intensidade de sinal, Modo Avião e conexão em 1 clique sem duplicar perfis do NetworkManager.
+
+### 3. Motor de Wallpapers & Cores (`nitro-wallpaper-sync.py`)
+* Lê automaticamente qualquer imagem `.png`, `.jpg`, `.jpeg`, `.webp` ou `.gif` colocada em `~/Pictures`.
+* Imagens Full HD / 4K horizontais são entregues diretamente ao `hyprpaper` com nitidez nativa; imagens verticais ganham automaticamente um fundo 16:9 desfocado escuro para não cortar a arte.
+* Timer `systemd --user` configurado para rotacionar a cada **10 minutos** (ou instantaneamente pelo atalho `Super + Shift + W`).
+
+---
+
+## Atalhos e Interações com o Mouse
 
 | Elemento / Atalho | Ação Principal (Clique Esquerdo / Tecla) | Ação Secundária (Clique Direito / Scroll) |
 |---|---|---|
 | `Super + W` | Ocultar / Mostrar Waybar (Toggle) | — |
 | `Super + Shift + W` | Pular para o próximo wallpaper + atualizar cores | — |
-| `Super + A` / `Super + R` | App Launcher Rofi (com bordas dinâmicas) | — |
+| `Super + A` / `Super + R` | App Launcher Rofi (com paleta dinâmica) | — |
 | `Super + N` / Ícone **Wi-Fi** | Menu Rofi de Wi-Fi & Modo Avião (`wifi-menu.sh`) | Abrir `nm-connection-editor` |
 | `Super + B` / Ícone **Bluetooth** | Menu Rofi simples de Bluetooth (`bluetooth-menu.sh`) | Abrir janela gráfica `blueman-manager` |
-| Cápsula **NitroSense** | Alternar perfil (`Eco` ▸ `Equilibrado` ▸ `Nitro`) | Hover expande `GPU / CPU / RAM`; clique abre `htop` / `nvidia-smi` |
+| Cápsula **Telemetria** | Alternar perfil (`Eco` ▸ `Equilibrado` ▸ `Turbo`) | Hover expande `GPU / CPU / RAM`; clique abre `htop` / `nvidia-smi` |
 | Mini-player **MPRIS** | Play / Pause (`playerctl`) | Direito: Próxima faixa · Meio: Faixa anterior |
 | Ícone **Áudio** | Abrir `pavucontrol` | Direito: Alternar Mudo (`wpctl`) · Scroll: Volume ±5% |
 | Ícone **Brilho** | — | Scroll: Brilho da tela ±5% |
@@ -65,73 +66,75 @@ O motor `local/bin/nitro-wallpaper-sync.py` (acionado automaticamente a cada **1
 
 ---
 
-## Estrutura do Repositório
+## Instalação Rápida
 
-```text
-.
-├── install.sh                              # Instalador seguro com backup automático (.bak)
-├── config/
-│   ├── hypr/
-│   │   ├── colors-dynamic.lua              # Paleta dinâmica de bordas carregada pelo Hyprland Lua
-│   │   ├── hyprland-integration.lua        # Trecho de integração para ~/.config/hypr/hyprland.lua
-│   │   └── hyprpaper.conf                  # Configuração base do hyprpaper
-│   ├── rofi/
-│   │   ├── applauncher.rasi                # Launcher de aplicativos com paleta dinâmica
-│   │   ├── bluetooth.rasi                  # Tema do gerenciador rápido de Bluetooth
-│   │   ├── colors-dynamic.rasi             # Variáveis geradas automaticamente por wallpaper
-│   │   ├── config.rasi                     # Configuração principal Rofi
-│   │   ├── wifi-password.rasi              # Prompt de senha Wi-Fi
-│   │   └── wifi.rasi                       # Tema do gerenciador rápido de Wi-Fi
-│   ├── systemd/user/
-│   │   ├── nitro-wallpaper.service         # Serviço oneshot de troca e sincronização
-│   │   └── nitro-wallpaper.timer           # Timer systemd --user (disparo a cada 10 minutos)
-│   └── waybar/
-│       ├── colors-dynamic.css              # Tokens GTK3 CSS gerados por wallpaper
-│       ├── config.jsonc                    # Geometria por monitor (eDP-1 36px / Externo 42px)
-│       ├── modules-shared.jsonc            # Definição das 5 cápsulas e módulos
-│       ├── power-menu.sh                   # Menu de sessão/energia via Wofi
-│       ├── style.css                       # Design System GTK3 CSS Nitro HUD Capsule
-│       ├── wofi-power.css                  # Tema dinâmico do menu de energia
-│       └── scripts/
-│           ├── launch.sh                   # Gerenciador start / reload / toggle
-│           ├── nitro-gpu.sh                # Telemetria NVIDIA PCI-Runtime safe
-│           └── nitro-sense.sh              # Perfil powerprofilesctl + temperatura CPU
-└── local/bin/
-    ├── bluetooth-menu.sh                   # Menu Rofi intuitivo para dispositivos Bluetooth
-    ├── nitro-wallpaper-sync.py             # Motor Python/Pillow de wallpapers e cores dinâmicas
-    └── wifi-menu.sh                        # Menu Rofi de redes Wi-Fi 2.4/5GHz e Modo Avião
-```
-
----
-
-## Dependências (Arch Linux)
-
+### 1. Instalar dependências (Arch Linux)
 ```bash
 sudo pacman -S waybar hyprland hyprpaper rofi wofi python python-pillow \
     power-profiles-daemon brightnessctl playerctl pavucontrol wireplumber \
     networkmanager network-manager-applet bluez bluez-utils blueman \
     libnotify htop kitty ttf-jetbrains-mono-nerd
 ```
-*(Para GPUs híbridas NVIDIA, o pacote `nvidia-utils` fornece o `nvidia-smi` usado pelo `nitro-gpu.sh`).*
+*(Usuários com GPU NVIDIA dedicada devem ter `nvidia-utils` instalado para leitura do `nvidia-smi`; GPUs AMD e Intel funcionam nativamente pelo kernel).*
 
----
+### 2. Clonar e rodar o instalador (com backup automático)
+O script `install.sh` cria cópias `.bak.<timestamp>` de qualquer configuração existente antes de instalar:
+```bash
+git clone https://github.com/Luan3451/hyprland-dynamic-waybar.git
+cd hyprland-dynamic-waybar
+chmod +x install.sh
+./install.sh
+```
 
-## Instalação
-
-1. Clone o repositório e execute o instalador (ele cria backups `.bak.<timestamp>` automáticos caso você já possua arquivos anteriores):
-   ```bash
-   git clone https://github.com/Luan3451/acer-nitro-hyprland-waybar.git
-   cd acer-nitro-hyprland-waybar
-   chmod +x install.sh
-   ./install.sh
-   ```
-2. Coloque seus wallpapers favoritos (Full HD / 4K, `.png`, `.jpg` ou `.webp`) na pasta `~/Pictures`.
-3. Adicione os trechos de [`config/hypr/hyprland-integration.lua`](config/hypr/hyprland-integration.lua) ao seu `~/.config/hypr/hyprland.lua`.
-4. Aplique o primeiro ciclo imediatamente:
+### 3. Integrar ao Hyprland e aplicar o primeiro tema
+1. Coloque seus wallpapers em `~/Pictures`.
+2. Copie os atalhos e o carregamento de bordas dinâmicas de [`config/hypr/hyprland-integration.lua`](config/hypr/hyprland-integration.lua) para o seu `~/.config/hypr/hyprland.lua` *(Hyprland `>= 0.57`)* — ou adapte os mesmos comandos `exec-once` e `bind` no `hyprland.conf` tradicional.
+3. Aplique imediatamente:
    ```bash
    ~/.local/bin/nitro-wallpaper-sync.py --next --notify
    ~/.config/waybar/scripts/launch.sh --reload
    ```
+
+---
+
+## Como Adaptar para a Sua Máquina
+
+* **Monitores (Notebook, Desktop de 1 tela ou Dual-Monitor):**
+  O [`config/waybar/config.jsonc`](config/waybar/config.jsonc) já vem pronto para **qualquer cenário**:
+  * O primeiro bloco aplica altura compacta (`36px`) apenas se existir uma tela interna `eDP-1` (comum em notebooks com escala `1.25x`–`1.5x`).
+  * O segundo bloco (`"output": ["!eDP-1", "*"]`) atende **automaticamente qualquer monitor externo ou PC de mesa** (`DP-1`, `HDMI-A-1`, `DVI`, etc.) com `42px` de altura — você não precisa editar nomes de saída para a barra aparecer!
+  * Para conferir o nome das suas telas e ajustar regras de workspaces no Hyprland, rode `hyprctl monitors`.
+* **Alterar o tempo de troca dos wallpapers:**
+  Edite `OnActiveSec` e `OnUnitActiveSec` em `~/.config/systemd/user/nitro-wallpaper.timer` (ex.: `5min`, `10min`, `30min`) e recarregue com:
+  ```bash
+  systemctl --user daemon-reload && systemctl --user restart nitro-wallpaper.timer
+  ```
+* **Fixar um wallpaper específico manualmente:**
+  ```bash
+  ~/.local/bin/nitro-wallpaper-sync.py --set nome-da-imagem.jpg --notify
+  ```
+
+---
+
+## Estrutura do Repositório
+
+```text
+.
+├── assets/                                 # Screenshots reais mostrando a adaptação dinâmica
+├── install.sh                              # Instalador seguro com backup automático (.bak)
+├── config/
+│   ├── hypr/
+│   │   ├── colors-dynamic.lua              # Paleta dinâmica de bordas carregada pelo Hyprland
+│   │   ├── hyprland-integration.lua        # Integração pronta para ~/.config/hypr/hyprland.lua
+│   │   └── hyprpaper.conf                  # Configuração base do hyprpaper
+│   ├── rofi/                               # Temas dinâmicos (App Launcher, Bluetooth e Wi-Fi)
+│   ├── systemd/user/                       # Serviço e Timer de rotação automática (10 min)
+│   └── waybar/                             # Design System GTK3 CSS + Módulos em 5 Cápsulas
+└── local/bin/
+    ├── bluetooth-menu.sh                   # Menu Rofi intuitivo de Bluetooth
+    ├── nitro-wallpaper-sync.py             # Motor Python/Pillow de wallpapers e cores HSV
+    └── wifi-menu.sh                        # Menu Rofi de redes Wi-Fi 2.4/5GHz e Modo Avião
+```
 
 ---
 
