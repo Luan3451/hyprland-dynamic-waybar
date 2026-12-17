@@ -83,7 +83,7 @@
         "max-length": 28,
         "separate-outputs": true,
         "rewrite": {
-            "": "󰓅  Nitro Desktop",
+            "": "󰍹  Desktop",
             "^agy$": "󰚩  Antigravity CLI",
             "(.*) - Antigravity": "󰚩  $1",
             "^Antigravity$": "󰚩  Antigravity",
@@ -200,11 +200,10 @@
     },
 
     "backlight": {
-        "device": "intel_backlight",
         "format": "{icon} {percent}%",
         "format-icons": ["󰃞", "󰃟", "󰃠"],
         "scroll-step": 5,
-        "tooltip-format": "☀ Brilho da Tela (Acer Nitro): {percent}%\n\n󰍽 Scroll: Ajustar brilho (±5%)"
+        "tooltip-format": "☀ Brilho da Tela: {percent}%\n\n󰍽 Scroll: Ajustar brilho (±5%)"
     },
 
     "network": {
@@ -245,7 +244,7 @@
         "format-plugged": " {capacity}%",
         "format-alt": "{icon} {time}",
         "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-        "tooltip-format": "🔋 Bateria Acer Nitro: {capacity}%\n{timeTo}\n\n󰍽 Clique: Alternar tempo restante"
+        "tooltip-format": "🔋 Bateria: {capacity}%\n{timeTo}\n\n󰍽 Clique: Alternar tempo restante"
     },
 
     // =========================================================================
