@@ -1,0 +1,6 @@
+[Unit]
+Description=Rotação inteligente de Wallpaper e Paleta Dinâmica (Waybar / Hyprland / Rofi)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nitro-wallpaper-sync.py --next

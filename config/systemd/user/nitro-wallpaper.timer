@@ -1,0 +1,10 @@
+[Unit]
+Description=Troca automática de Wallpaper a cada 10 minutos (~/Pictures)
+
+[Timer]
+OnActiveSec=10min
+OnUnitActiveSec=10min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
