@@ -1,0 +1,15 @@
+# Backups & arquivos temporários
+*.bak
+*.bak.*
+*.tmp
+*.swp
+*~
+
+# Caches Python / Sistema
+__pycache__/
+*.pyc
+.DS_Store
+
+# Pastas operacionais privadas de agentes
+.agents/
+.sober/

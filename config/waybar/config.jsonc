@@ -1,0 +1,37 @@
+[
+    // =========================================================================
+    // TELA DO NOTEBOOK ACER NITRO (eDP-1 · Escala 1.5x -> Altura levemente menor)
+    // =========================================================================
+    {
+        "output": "eDP-1",
+        "layer": "top",
+        "position": "bottom",
+        "height": 36,
+        "margin-top": 0,
+        "margin-bottom": 5,
+        "margin-left": 10,
+        "margin-right": 10,
+        "spacing": 5,
+        "include": [
+            "~/.config/waybar/modules-shared.jsonc"
+        ]
+    },
+
+    // =========================================================================
+    // MONITOR AUXILIAR EXTERNO (HDMI-A-1 / Demais saídas · Escala 1.0x)
+    // =========================================================================
+    {
+        "output": ["!eDP-1", "*"],
+        "layer": "top",
+        "position": "bottom",
+        "height": 42,
+        "margin-top": 0,
+        "margin-bottom": 5,
+        "margin-left": 8,
+        "margin-right": 8,
+        "spacing": 6,
+        "include": [
+            "~/.config/waybar/modules-shared.jsonc"
+        ]
+    }
+]

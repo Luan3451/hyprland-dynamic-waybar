@@ -1,0 +1,267 @@
+{
+    "modules-left": [
+        "group/nav"
+    ],
+    "modules-center": [
+        "group/center-hud"
+    ],
+    "modules-right": [
+        "group/nitro",
+        "group/control",
+        "group/sys"
+    ],
+
+    // =========================================================================
+    // CÁPSULAS SEMÂNTICAS (NITRO HUD CAPSULE ARCHITECTURE)
+    // =========================================================================
+
+    "group/nav": {
+        "orientation": "horizontal",
+        "modules": [
+            "hyprland/workspaces",
+            "hyprland/window"
+        ]
+    },
+
+    "group/center-hud": {
+        "orientation": "horizontal",
+        "modules": [
+            "clock",
+            "mpris"
+        ]
+    },
+
+    "group/nitro": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 260,
+            "children-class": "nitro-drawer-item",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/nitro-sense",
+            "custom/nitro-gpu",
+            "cpu",
+            "memory"
+        ]
+    },
+
+    "group/control": {
+        "orientation": "horizontal",
+        "modules": [
+            "pulseaudio",
+            "backlight",
+            "network",
+            "bluetooth",
+            "battery"
+        ]
+    },
+
+    "group/sys": {
+        "orientation": "horizontal",
+        "modules": [
+            "tray",
+            "custom/power"
+        ]
+    },
+
+    // =========================================================================
+    // NAVEGAÇÃO & JANELAS
+    // =========================================================================
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "active-only": false,
+        "on-click": "activate",
+        "format": "{name}",
+        "sort-by-number": true
+    },
+
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 28,
+        "separate-outputs": true,
+        "rewrite": {
+            "": "󰓅  Nitro Desktop",
+            "^agy$": "󰚩  Antigravity CLI",
+            "(.*) - Antigravity": "󰚩  $1",
+            "^Antigravity$": "󰚩  Antigravity",
+            "(.*) — Mozilla Firefox": "󰈹  $1",
+            "(.*) - Google Chrome": "  $1",
+            "(.*) - Brave": "󰖟  $1",
+            "(.*) - Visual Studio Code": "󰨞  $1",
+            "(.*) - Code - OSS": "󰨞  $1",
+            "(.*) - Anki": "󰘸  $1",
+            "(.*) - kitty": "  $1",
+            "(.*) - Alacritty": "  $1"
+        }
+    },
+
+    // =========================================================================
+    // CENTRO: RELÓGIO & MÍDIA (SPOTIFY / MPRIS)
+    // =========================================================================
+
+    "clock": {
+        "format": "  {:%H:%M}",
+        "format-alt": "  {:%a, %d %b %Y · %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#f4f5f8'><b>{}</b></span>",
+                "days": "<span color='#c8ccd8'><b>{}</b></span>",
+                "weeks": "<span color='#6c7086'><b>W{}</b></span>",
+                "weekdays": "<span color='#eef0f6'><b>{}</b></span>",
+                "today": "<span color='#ffffff'><b><u>[{}]</u></b></span>"
+            }
+        }
+    },
+
+    "mpris": {
+        "format": "{player_icon}  {dynamic}",
+        "format-paused": "{status_icon}  {dynamic}",
+        "dynamic-order": ["artist", "title"],
+        "dynamic-len": 22,
+        "dynamic-separator": " · ",
+        "player-icons": {
+            "default": "󰎆",
+            "spotify": "󰓇",
+            "firefox": "󰈹",
+            "chromium": "",
+            "brave": "󰖟"
+        },
+        "status-icons": {
+            "paused": "󰏤"
+        },
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "on-click-middle": "playerctl previous",
+        "tooltip-format": "🎵 {player} ({status})\n{artist} — {title}\nÁlbum: {album}\n\n󰍽 Clique: Play/Pause | Direito: Próxima | Meio: Anterior"
+    },
+
+    // =========================================================================
+    // CÁPSULA NITROSENSE (PERFIL DE ENERGIA + TELEMETRIA EXPANSÍVEL)
+    // =========================================================================
+
+    "custom/nitro-sense": {
+        "exec": "$HOME/.config/waybar/scripts/nitro-sense.sh",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 8,
+        "on-click": "$HOME/.config/waybar/scripts/nitro-sense.sh --toggle",
+        "on-click-right": "kitty -e htop"
+    },
+
+    "custom/nitro-gpu": {
+        "exec": "$HOME/.config/waybar/scripts/nitro-gpu.sh",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "kitty -e watch -n 1 nvidia-smi"
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": " {usage}%",
+        "tooltip": true,
+        "on-click": "kitty -e htop"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "󰍛 {percentage}%",
+        "tooltip-format": "󰍛 Memória RAM: {used:0.1f} GiB / {total:0.1f} GiB ({percentage}%)\nSwap: {swapUsed:0.1f} GiB / {swapTotal:0.1f} GiB\n\n󰍽 Clique: Abrir htop",
+        "on-click": "kitty -e htop"
+    },
+
+    // =========================================================================
+    // CÁPSULA CONTROLE & CONECTIVIDADE
+    // =========================================================================
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 Mudo",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "🔊 {desc}\nVolume: {volume}%\n\n󰍽 Clique: Pavucontrol | Direito: Mudo | Scroll: ±5%"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "scroll-step": 5,
+        "tooltip-format": "☀ Brilho da Tela (Acer Nitro): {percent}%\n\n󰍽 Scroll: Ajustar brilho (±5%)"
+    },
+
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  Rede",
+        "format-linked": "󰈀  {ifname}",
+        "format-disconnected": "󰤭  Off",
+        "max-length": 14,
+        "tooltip-format-wifi": "  {essid} ({signalStrength}%)\nIP: {ipaddr}\n⇣ {bandwidthDownBytes}  ⇡ {bandwidthUpBytes}\n\n󰍽 Clique: Gerenciar Wi-Fi & Modo Avião\n󰍽 Clique Direito: Configurações de Rede",
+        "tooltip-format-ethernet": "󰈀  {ifname} ({ipaddr})\n⇣ {bandwidthDownBytes}  ⇡ {bandwidthUpBytes}\n\n󰍽 Clique: Gerenciar Wi-Fi & Modo Avião\n󰍽 Clique Direito: Configurações de Rede",
+        "tooltip-format-disconnected": "󰤭  Desconectado\n\n󰍽 Clique: Escolher Rede Wi-Fi",
+        "interval": 5,
+        "on-click": "$HOME/.local/bin/wifi-menu.sh",
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱",
+        "format-connected-battery": "󰂱 {device_battery_percentage}%",
+        "tooltip-format": " {controller_alias}\t{controller_address}\n\n{num_connections} conectado(s)\n󰍽 Clique: Menu Rápido Bluetooth\n󰍽 Clique Direito: Janela Gráfica (Blueman)",
+        "tooltip-format-connected": "󰂱 {controller_alias}\t{controller_address}\n\n{num_connections} conectado(s):\n{device_enumerate}\n\n󰍽 Clique: Menu Rápido Bluetooth\n󰍽 Clique Direito: Janela Gráfica (Blueman)",
+        "tooltip-format-enumerate-connected": "• {device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "• {device_alias}\t{device_address} ({device_battery_percentage}%)",
+        "on-click": "$HOME/.local/bin/bluetooth-menu.sh",
+        "on-click-right": "blueman-manager"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{icon} {time}",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "🔋 Bateria Acer Nitro: {capacity}%\n{timeTo}\n\n󰍽 Clique: Alternar tempo restante"
+    },
+
+    // =========================================================================
+    // CÁPSULA SISTEMA (BANDEJA & POWER)
+    // =========================================================================
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 8,
+        "show-passive-items": true
+    },
+
+    "custom/power": {
+        "format": "",
+        "tooltip": true,
+        "tooltip-format": "  Menu de Energia",
+        "on-click": "$HOME/.config/waybar/power-menu.sh"
+    }
+}
