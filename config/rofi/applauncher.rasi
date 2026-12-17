@@ -1,0 +1,103 @@
+/**
+ * ROFI Application Launcher Theme — Dynamic Wallpaper Palette
+ */
+
+@import "~/.config/rofi/colors-dynamic.rasi"
+
+* {
+    background-color:            transparent;
+    text-color:                  #eef0f6;
+}
+
+window {
+    width:                       680px;
+    height:                      520px;
+    fullscreen:                  false;
+    transparency:                "real";
+    cursor:                      "default";
+    border:                      2px solid;
+    border-radius:               16px;
+    border-color:                @accent-main;
+    background-color:            @win-bg;
+    padding:                     18px;
+    spacing:                     14px;
+}
+
+mainbox {
+    enabled:                     true;
+    orientation:                 vertical;
+    children:                    [ "inputbar", "listview" ];
+    spacing:                     14px;
+    background-color:            transparent;
+}
+
+inputbar {
+    enabled:                     true;
+    orientation:                 horizontal;
+    children:                    [ "prompt", "entry" ];
+    background-color:            @bar-bg;
+    border:                      1px solid;
+    border-color:                @accent-border;
+    border-radius:               12px;
+    padding:                     10px 14px;
+    spacing:                     12px;
+}
+
+prompt {
+    enabled:                     true;
+    text-color:                  @accent-light;
+    font:                        "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    enabled:                     true;
+    text-color:                  #eef0f6;
+    placeholder:                 "Pesquisar aplicativos...";
+    placeholder-color:           #5c637a;
+    cursor:                      text;
+    font:                        "JetBrainsMono Nerd Font 10";
+}
+
+listview {
+    enabled:                     true;
+    columns:                     2;
+    lines:                       8;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    spacing:                     6px;
+    background-color:            transparent;
+}
+
+element {
+    enabled:                     true;
+    padding:                     8px 12px;
+    border-radius:               10px;
+    background-color:            transparent;
+    text-color:                  #c0caf5;
+    cursor:                      pointer;
+    orientation:                 horizontal;
+    spacing:                     10px;
+    children:                    [ "element-icon", "element-text" ];
+}
+
+element selected.normal {
+    background-color:            @accent-main;
+    text-color:                  #ffffff;
+}
+
+element-icon {
+    size:                        28px;
+    cursor:                      inherit;
+    background-color:            transparent;
+    vertical-align:              0.5;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    font:                        "JetBrainsMono Nerd Font 10";
+    vertical-align:              0.5;
+}

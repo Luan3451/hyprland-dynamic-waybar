@@ -1,0 +1,93 @@
+/**
+ * ROFI WiFi Menu Theme — Dynamic Wallpaper Palette
+ */
+
+@import "~/.config/rofi/colors-dynamic.rasi"
+
+* {
+    font:                        "JetBrainsMono Nerd Font 10";
+    background-color:            transparent;
+    text-color:                  #eef0f6;
+}
+
+window {
+    width:                       560px;
+    height:                      520px;
+    fullscreen:                  false;
+    transparency:                "real";
+    cursor:                      "default";
+    border:                      2px solid;
+    border-radius:               14px;
+    border-color:                @accent-main;
+    background-color:            @win-bg;
+    padding:                     16px;
+    spacing:                     12px;
+}
+
+mainbox {
+    enabled:                     true;
+    orientation:                 vertical;
+    children:                    [ "inputbar", "listview" ];
+    spacing:                     12px;
+}
+
+inputbar {
+    enabled:                     true;
+    orientation:                 horizontal;
+    children:                    [ "prompt", "entry" ];
+    background-color:            @bar-bg;
+    border:                      1px solid;
+    border-color:                @accent-border;
+    border-radius:               10px;
+    padding:                     8px 12px;
+    spacing:                     10px;
+}
+
+prompt {
+    enabled:                     true;
+    text-color:                  @accent-light;
+    font:                        "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    enabled:                     true;
+    text-color:                  #eef0f6;
+    placeholder:                 "Pesquisar rede ou ação...";
+    placeholder-color:           #5c637a;
+    cursor:                      text;
+}
+
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       10;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    spacing:                     4px;
+}
+
+element {
+    enabled:                     true;
+    padding:                     8px 12px;
+    border-radius:               8px;
+    background-color:            transparent;
+    text-color:                  #c0caf5;
+    cursor:                      pointer;
+    orientation:                 horizontal;
+    children:                    [ "element-text" ];
+}
+
+element selected.normal {
+    background-color:            @accent-main;
+    text-color:                  #ffffff;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    font:                        "JetBrainsMono Nerd Font 10";
+    vertical-align:              0.5;
+}

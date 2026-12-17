@@ -1,0 +1,14 @@
+configuration {
+    modi:                       "drun,run,filebrowser,window";
+    show-icons:                 true;
+    display-drun:               "󰀻  Apps";
+    display-run:                "  Executar";
+    display-filebrowser:        "  Arquivos";
+    display-window:             "  Janelas";
+    drun-display-format:        "{name}";
+    window-format:              "{w} · {c} · {t}";
+    font:                       "JetBrainsMono Nerd Font 10";
+    icon-theme:                 "Tela-circle-dracula";
+}
+
+@theme "~/.config/rofi/applauncher.rasi"

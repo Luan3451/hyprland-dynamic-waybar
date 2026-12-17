@@ -1,0 +1,8 @@
+/* Gerado automaticamente por nitro-wallpaper-sync.py (Hue 213°) */
+* {
+    accent-main:      #5198ed;
+    accent-light:     #8abfff;
+    accent-border:    rgba(81, 152, 237, 0.36);
+    win-bg:           rgba(13, 16, 19, 0.96);
+    bar-bg:           rgba(25, 28, 33, 0.90);
+}
